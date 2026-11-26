@@ -16,27 +16,27 @@ doğrudan okur. Burada yazan kurallar hangi araçla çalışıyor olursanız olu
   kullanılmıyor, hepsi SPEC.md'ye yazılır.
 
 ## Yığın
-- Next.js (App Router) + TypeScript + Tailwind + shadcn/ui
-- Veri: Supabase (Free) — yedek: yerel SQLite/JSON
-- Deploy: Vercel
-- Test: Vitest + Playwright (yalnızca demo akışı)
-- Sentetik veri: Faker + seed script
+- Sabit olanlar: Veri/Auth → **Supabase**, Deploy → **Vercel**.
+- Geri kalan teknoloji yığını (framework, dil, test aracı, sentetik veri
+  üretimi vb.) **konu açıklanıp fikir seçildikten sonra** `mvp-architect`
+  tarafından `SPEC.md`'ye yazılır. Bu repo framework'ten bağımsız boş bir
+  altyapıdır — SPEC.md doldurulmadan hiçbir yığın kararı verilmiş sayılmaz.
 
 ## Komutlar
-- `npm run dev` – geliştirme
-- `npm run build && npm start` – üretim kontrolü
-- `npm test` – testler
-- `npx playwright test` – e2e
+- Kurulum/çalıştırma/test komutları, yığın seçilince `SPEC.md`'ye ve
+  `README.md`'ye eklenir. O ana kadar bu bölüm boştur.
 
 ## Klasör sahipliği (3 kişi)
-| Kişi | Rol | Klasörler |
+| Kişi | Rol | Sorumluluk |
 |---|---|---|
-| **A** | Tech Lead / Backend | `src/app/api/**`, `src/lib/**`, `src/types/**`, `db/**`, ortak dosyalar (`package.json`, `tailwind.config`, `AGENTS.md`, `CLAUDE.md`), deploy |
-| **B** | Frontend / UX | `src/app/(pages)/**`, `src/components/**`, `public/brand/**`, tema |
-| **C** | Ürün / QA / Sunum | `tasks/C.md`, `e2e/**`, `docs/**`, `PROGRESS.md`/`AI_LOG` kaydı, README, sunum, demo verisi senaryosu |
+| **A** | Tech Lead / Backend | API/backend katmanı, paylaşılan tipler/şema, veri tabanı, ortak dosyalar (bağımlılık/konfig dosyaları, `AGENTS.md`, `CLAUDE.md`), deploy |
+| **B** | Frontend / UX | Arayüz katmanı, marka/tema varlıkları |
+| **C** | Ürün / QA / Sunum | `tasks/C.md`, e2e/test akışı, `docs/**`, `PROGRESS.md`/`AI_LOG` kaydı, README, sunum, demo verisi senaryosu |
 
-Başkasının klasörüne dokunmayın; gerekiyorsa sahibine task açın veya mesaj atın.
-Ortak dosyalar yalnız **A** tarafından değiştirilir. Paket eklemek isteyen A'ya sorar.
+Kesin klasör yolları `SPEC.md`/`task-splitter` çıktısıyla netleşince
+`tasks/A.md, B.md, C.md` içine yazılır. Başkasının alanına dokunmayın;
+gerekiyorsa sahibine task açın veya mesaj atın. Ortak dosyalar yalnız **A**
+tarafından değiştirilir. Paket/bağımlılık eklemek isteyen A'ya sorar.
 
 ## Oturum protokolü (TÜM AI araçları için zorunlu)
 Başlarken:
@@ -61,12 +61,13 @@ WIP commit + push, dur. Yeni iş başlatma.
 `HH:MM | araç(model) | lane | T-XXX | durum | test sonucu | commit | not`
 
 ## Git / çakışmadan çalışma kuralları
-1. **Contract-first:** İlk 45 dk'da A, `src/types/` (paylaşılan tipler), API
-   sözleşmesi ve seed verisini commit'ler. B ve C bu tiplerle mock veri üzerinden
-   ilerler, A'yı beklemez.
+1. **Contract-first:** İlk 45 dk'da A, paylaşılan tipleri/şemayı, API
+   sözleşmesini ve seed verisini commit'ler. B ve C bu sözleşmeyle mock veri
+   üzerinden ilerler, A'yı beklemez.
 2. **Branch:** Hız için doğrudan `main`'e push kabul edilir; her push öncesi
-   `git pull --rebase` ve `npm run build` çalıştırın. Main her zaman demo
-   edilebilir olmalı — kıran kişi hemen düzeltir.
+   `git pull --rebase` ve (yığın seçilince netleşecek) build/doğrulama
+   komutunu çalıştırın. Main her zaman demo edilebilir olmalı — kıran kişi
+   hemen düzeltir.
 3. **Her push'ta Vercel deploy.** Deploy kırılırsa herkes durur, kıran düzeltir.
 4. **İletişim:** tek kanal + sesli oda. 2 saatte bir `/sync` çıktısı paylaşılır.
    Bloklanınca 10 dk kuralı: 10 dk çözülmezse söyle / `/blocked`.

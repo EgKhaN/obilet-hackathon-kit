@@ -1,11 +1,8 @@
-# Next.js
+# Dependencies / build
 /node_modules
-/.next/
-/out/
-
-# Build
 /build
 /dist
+/out
 
 # Env
 .env
@@ -27,10 +24,6 @@ Thumbs.db
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-
-# TypeScript
-*.tsbuildinfo
-next-env.d.ts
 
 # Vercel
 .vercel

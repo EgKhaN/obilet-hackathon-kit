@@ -1,22 +1,26 @@
 # Hackathon Kit – Nasıl Kullanılır
 
 Bu repo zaten hackathon-kit'in kendisi: `AGENTS.md`, `CLAUDE.md`, `SPEC.md`,
-`tasks/`, `.claude/`, `.agents/`, `.codex/` ve boş bir Next.js iskeleti burada.
+`tasks/`, `.claude/`, `.agents/`, `.codex/` burada. İçinde hazır bir kod
+iskeleti **yok** — teknoloji yığınını (framework, dil, test aracı vb.) konu
+açıklanıp fikir seçildikten sonra siz/`mvp-architect` seçip `SPEC.md`'ye
+yazarsınız. Sabit olan tek şey: veri için Supabase, deploy için Vercel.
 Yeni bir yere kopyalamanıza gerek yok — doğrudan bu repoyu klonlayıp çalışın.
 
 ## Kurulum (her takım üyesi)
-1. Repoyu klonlayın, `npm install` çalıştırın.
+1. Repoyu klonlayın.
 2. `.env.example`'ı `.env.local` olarak kopyalayın, Supabase anahtarlarını
    (Tech Lead'den alın) doldurun.
-3. `npm run dev` ile `http://localhost:3000` açılıyor mu kontrol edin.
-4. Claude Code'da `/agents` yazarak 15 agent'ın göründüğünü, Codex'te
+3. Claude Code'da `/agents` yazarak 15 agent'ın göründüğünü, Codex'te
    `/skills` ile 7 skill'in, Antigravity'de `/skills` ve `/agents` ile ilgili
    skill/subagent'ların göründüğünü doğrulayın.
+4. Yığın seçildikten sonra (`SPEC.md` doldurulunca) proje kurulum/çalıştırma
+   komutları `README.md`'ye eklenir; o adımları takip edin.
 
 ## Cumartesi açılışta sırayla
 1. Konuyu `docs/KONU.md` dosyasına yapıştırın.
 2. `idea-judge` → fikir seçimi (12:00'de kilitlenir).
-3. `mvp-architect` → `SPEC.md`'yi doldurur.
+3. `mvp-architect` → `SPEC.md`'yi doldurur (teknoloji yığını dahil).
 4. `task-splitter` → `tasks/A.md, B.md, C.md`'yi doldurur (**kritik adım**,
    bu olmadan kimse göreve başlamaz).
 5. `brand-designer` (+ `ui-designer`) → isim, logo, stil, ekran bileşen listesi.

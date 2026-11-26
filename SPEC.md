@@ -25,13 +25,20 @@
 ### Kesinlikle yok
 -
 
-## 4. Ekranlar (shadcn/ui bileşen listesiyle)
+## 4. Ekranlar (seçilen UI kütüphanesi/bileşen listesiyle)
 | Ekran | Amaç | Bileşenler | Boş/Hata/Yükleniyor durumu |
 |---|---|---|---|
 
+## 4b. Teknoloji yığını
+- Framework / dil:
+- UI kütüphanesi:
+- Test aracı(ları):
+- Veri: Supabase (sabit)
+- Deploy: Vercel (sabit)
+
 ## 5. Veri şeması
-```ts
-// src/types/ altına taşınacak paylaşılan tipler
+```
+// paylaşılan tiplerin/şemanın tutulacağı konum ve format burada belirlenir
 ```
 
 ## 6. API sözleşmesi

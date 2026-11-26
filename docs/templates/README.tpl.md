@@ -14,8 +14,8 @@
 git clone <repo>
 cd <repo>
 cp .env.example .env   # gerekli anahtarları doldur
-npm install
-npm run dev            # http://localhost:3000
+<bağımlılık kurulum komutu>
+<çalıştırma komutu>     # http://localhost:<port>
 ```
 
 ## Kullanım senaryoları
@@ -26,7 +26,7 @@ npm run dev            # http://localhost:3000
 ## Mimari
 ```mermaid
 flowchart LR
-  UI[Next.js UI] --> API[API Routes] --> DB[(Veri)]
+  UI[<Seçilen Frontend>] --> API[<Seçilen Backend>] --> DB[(Supabase)]
   API --> LLM[LLM]
 ```
 
